@@ -1,16 +1,10 @@
 "use client";
 
-import { siteConfig } from "@/data/site-config";
+import { pricingPlans } from "@/data/pricing";
 import { CheckCircle2, ArrowRight } from "lucide-react";
 import Link from "next/link";
 
 export function Pricing() {
-  const plans = [
-    { key: "short", ...siteConfig.pricing.short, highlight: false },
-    { key: "full", ...siteConfig.pricing.full, highlight: true },
-    { key: "weekend", ...siteConfig.pricing.weekend, highlight: false },
-  ];
-
   return (
     <section className="py-16 lg:py-24 bg-bg-alt relative overflow-hidden">
       <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-accent/5 rounded-full blur-[100px] pointer-events-none" />
@@ -29,12 +23,12 @@ export function Pricing() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 max-w-5xl mx-auto items-center">
-          {plans.map((plan, i) => (
+          {pricingPlans.map((plan) => (
             <div
               key={plan.key}
               className={`relative p-6 lg:p-8 rounded-lg flex flex-col h-full transition-all duration-300 ${
                 plan.highlight
-                  ? "bg-ink text-white shadow-xl md:scale-105 z-10 border border-ink"
+                  ? "bg-[#111827] text-white shadow-xl md:scale-105 z-10 border border-[#111827]"
                   : "bg-white text-ink shadow-soft border border-border"
               }`}
             >
@@ -55,7 +49,7 @@ export function Pricing() {
               </div>
               
               <ul className="mb-6 lg:mb-8 space-y-3 flex-1">
-                <li className={`flex items-start gap-3 text-sm leading-relaxed ${plan.highlight ? "text-white/80" : "text-ink-light"}`}>
+                <li className={`flex items-start gap-3 text-sm leading-relaxed ${plan.highlight ? "text-white/90" : "text-ink-light"}`}>
                   <CheckCircle2 className={`w-5 h-5 shrink-0 ${plan.highlight ? "text-accent" : "text-green-500"}`} />
                   <span>{plan.note}</span>
                 </li>

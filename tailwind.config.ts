@@ -9,24 +9,24 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        bg: "#FFFFFF",
-        "bg-alt": "#F8F9FA",
+        bg: "#FAF9F6",
+        "bg-alt": "#F4EFE6",
         ink: "#112A46",
         "ink-light": "#5A6B7C",
-        accent: "#FFC107",
-        "accent-hover": "#E0A800",
-        border: "#E5E7EB",
-        
-        // Добавляем недостающие цвета из старых компонентов:
+        accent: "#F59E0B",
+        "accent-hover": "#D97706",
+        border: "#E8E1D3",
+
+        // Дополнительные оттенки тёплой палитры
         pink: { DEFAULT: "#F472B6", dark: "#DB2777" },
-        yellow: "#FFC107",
+        yellow: "#F59E0B",
         green: "#10B981",
-        "brand-emerald": "#112A46", // Используем твой основной цвет
+        "brand-emerald": "#112A46",
         "brand-peach": "#FFD7B5",
         "brand-sand": "#F5E6D3",
         plum: "#3D2B4F",
         "plum-deep": "#1A1124",
-        cream: "#FFF8F0",
+        cream: "#FAF9F6",
         "text-muted": "#5A6B7C",
       },
       fontFamily: {
@@ -38,7 +38,7 @@ const config: Config = {
         glow: "0 0 20px rgba(244, 114, 182, 0.5)",
       },
       backgroundImage: {
-        "gradient-warm": "linear-gradient(135deg, #FFF8F0 0%, #FFD7B5 100%)",
+        "gradient-warm": "linear-gradient(135deg, #FAF9F6 0%, #F5E6D3 100%)",
       },
     },
   },

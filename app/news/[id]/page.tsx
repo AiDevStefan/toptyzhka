@@ -1,8 +1,7 @@
 import Link from "next/link";
-import Image from "next/image";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { mockNews } from "@/data/mock-db";
+import { newsItems } from "@/data/news";
 import { CalendarDays, ArrowLeft } from "lucide-react";
 
 interface NewsPageProps {
@@ -10,11 +9,11 @@ interface NewsPageProps {
 }
 
 export function generateStaticParams() {
-  return mockNews.map((news) => ({ id: news.id }));
+  return newsItems.map((news) => ({ id: news.id }));
 }
 
 export async function generateMetadata({ params }: NewsPageProps): Promise<Metadata> {
-  const news = mockNews.find((n) => n.id === params.id);
+  const news = newsItems.find((n) => n.id === params.id);
 
   if (!news) {
     return { title: "Новость не найдена" };
@@ -27,21 +26,20 @@ export async function generateMetadata({ params }: NewsPageProps): Promise<Metad
       title: news.title,
       description: news.excerpt,
       type: "article",
-      images: [{ url: news.image }],
+      images: [{ url: "/hero-bg.jpg" }],
     },
   };
 }
 
 export default function NewsItemPage({ params }: NewsPageProps) {
-  const news = mockNews.find((n) => n.id === params.id);
+  const news = newsItems.find((n) => n.id === params.id);
 
-  // Если новость не найдена, показываем 404
   if (!news) {
     notFound();
   }
 
   return (
-    <main className="py-24 bg-white min-h-screen">
+    <main className="py-24 bg-bg min-h-screen">
       <div className="container-x max-w-3xl">
         <Link
           href="/news"
@@ -55,21 +53,19 @@ export default function NewsItemPage({ params }: NewsPageProps) {
           <CalendarDays className="w-4 h-4" />
           {news.date}
         </div>
-        
+
         <h1 className="text-3xl md:text-4xl font-extrabold text-ink mb-8 leading-tight">
           {news.title}
         </h1>
 
-        <div className="relative aspect-[16/9] rounded-lg overflow-hidden bg-bg-alt mb-10 border border-border">
-          <Image
-            src={news.image}
-            alt={news.title}
-            fill
-            unoptimized
-            sizes="(max-width: 768px) 100vw, 768px"
-            className="object-cover"
-            priority
-          />
+        <div className={`relative aspect-[16/9] rounded-lg overflow-hidden mb-10 border border-border bg-gradient-to-br ${news.gradient}`}>
+          <div className="absolute -top-16 -right-16 w-56 h-56 rounded-full bg-white/25" />
+          <div className="absolute -bottom-20 -left-12 w-64 h-64 rounded-full bg-white/20" />
+          <div className="absolute inset-0 flex items-center justify-center">
+            <div className="w-24 h-24 rounded-full bg-white/40 backdrop-blur-sm shadow-sm flex items-center justify-center">
+              <CalendarDays className="w-12 h-12 text-ink/70" strokeWidth={1.5} />
+            </div>
+          </div>
         </div>
 
         <div className="text-ink-light text-lg leading-relaxed space-y-4">

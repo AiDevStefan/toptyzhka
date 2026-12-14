@@ -48,7 +48,8 @@ export function Hero() {
           sizes="100vw"
           className="object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0F172A]/95 via-[#0F172A]/85 to-[#0F172A]/50" />
+        <div className="absolute inset-0 bg-black/50" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0F172A]/80 via-[#0F172A]/60 to-[#0F172A]/40" />
       </div>
 
       <div className="container-x relative z-10 w-full">
@@ -82,7 +83,7 @@ export function Hero() {
             <span className="text-accent">для ваших детей</span>
           </h1>
 
-          <p className="text-white/80 text-base sm:text-lg mb-6 lg:mb-8 font-medium max-w-xl leading-relaxed">
+          <p className="text-white/90 text-base sm:text-lg mb-6 lg:mb-8 font-medium max-w-xl leading-relaxed">
             В детском саду «ТоптыжкА» создана домашняя атмосфера. Группы кратковременного и дневного пребывания для детей от 1,5 до 3 лет и от 4 до 6 лет.
           </p>
 

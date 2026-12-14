@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { mockNews } from "@/data/mock-db";
+import { newsItems } from "@/data/news";
 
 const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://toptyzhka.ru";
 
@@ -28,7 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: route.priority,
   }));
 
-  const newsPages = mockNews.map((news) => ({
+  const newsPages = newsItems.map((news) => ({
     url: `${baseUrl}/news/${news.id}`,
     lastModified: now,
     changeFrequency: "monthly" as const,

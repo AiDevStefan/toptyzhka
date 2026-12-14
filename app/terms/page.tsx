@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <main className="py-24 bg-white min-h-screen pt-32">
+    <main className="py-24 bg-bg min-h-screen pt-32">
       <div className="container-x max-w-3xl prose prose-slate">
         <h1 className="text-3xl font-extrabold text-ink mb-8">Пользовательское соглашение</h1>
         <p className="text-ink-light mb-6">Настоящее Соглашение регулирует отношения между Администрацией сайта «ТоптыжкА» и Пользователем сети Интернет.</p>

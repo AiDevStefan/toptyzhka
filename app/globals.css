@@ -3,13 +3,13 @@
 @tailwind utilities;
 
 :root {
-  --bg: #FFFFFF;
-  --bg-alt: #F8F9FA;
+  --bg: #FAF9F6;
+  --bg-alt: #F4EFE6;
   --ink: #112A46;
   --ink-light: #5A6B7C;
-  --accent: #FFC107;
-  --accent-hover: #E0A800;
-  --border: #E5E7EB;
+  --accent: #F59E0B;
+  --accent-hover: #D97706;
+  --border: #E8E1D3;
 }
 
 * { box-sizing: border-box; }
@@ -85,7 +85,7 @@ h1, h2, h3, h4, h5, h6 {
 
 /* ============ ТЕКСТОВЫЙ ГРАДИЕНТ (GALLERY) ============ */
 .text-gradient {
-  background: linear-gradient(to right, #FFC107, #F472B6);
+  background: linear-gradient(to right, #F59E0B, #F472B6);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;

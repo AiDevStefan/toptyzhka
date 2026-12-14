@@ -75,26 +75,41 @@ export default function ContactsPage() {
             </div>
           </div>
 
-          {/* Правая колонка: Карта */}
-          <div className="lg:col-span-3 h-[400px] lg:h-[500px] rounded-lg overflow-hidden shadow-card border border-border bg-white relative">
-            <iframe
-              src="https://www.openstreetmap.org/export/embed.html?bbox=41.9382%2C45.0308%2C41.9502%2C45.0368&layer=mapnik&marker=45.033783%2C41.944209"
-              width="100%"
-              height="100%"
-              loading="lazy"
-              allowFullScreen={true}
-              title="Карта — ТоптыжкА, Кубанский проезд, 1Б"
-              className="absolute inset-0 border-0"
-            ></iframe>
-            <a
-              href="https://2gis.ru/stavropol/search/Кубанский%20проезд%201Б"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="absolute top-3 right-3 inline-flex items-center gap-2 bg-white text-ink text-xs font-bold px-3 py-2 rounded-md shadow-card border border-border hover:bg-bg-alt transition-colors"
-            >
-              <Navigation className="w-3.5 h-3.5 text-accent" />
-              Открыть в 2ГИС
-            </a>
+          {/* Правая колонка: карта-приглашение */}
+          <div className="lg:col-span-3 h-[400px] lg:h-[500px] rounded-lg overflow-hidden shadow-card border border-border relative bg-gradient-to-br from-[#111827] via-[#112A46] to-[#1E3A5F]">
+            <div
+              className="absolute inset-0 opacity-60"
+              style={{
+                backgroundImage: "radial-gradient(rgba(245, 158, 11, 0.22) 1px, transparent 1px)",
+                backgroundSize: "22px 22px",
+              }}
+            />
+            <div className="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-accent/20 blur-3xl" />
+            <div className="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-accent/10 blur-3xl" />
+
+            <div className="relative z-10 h-full flex flex-col items-center justify-center text-center p-8">
+              <div className="w-16 h-16 rounded-full bg-accent/15 border border-accent/30 flex items-center justify-center mb-5">
+                <MapPin className="w-8 h-8 text-accent" />
+              </div>
+              <span className="text-xs font-bold uppercase tracking-widest text-accent mb-2">
+                Мы на карте
+              </span>
+              <h2 className="text-2xl md:text-3xl font-extrabold text-white mb-2">
+                Кубанский проезд, 1Б
+              </h2>
+              <p className="text-white/70 text-sm md:text-base mb-7 max-w-xs">
+                Нажмите, чтобы построить маршрут в приложении 2ГИС
+              </p>
+              <a
+                href="https://2gis.ru/stavropol/search/Кубанский%20проезд%201Б"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 bg-accent hover:bg-accent-hover text-ink font-extrabold text-base px-7 py-4 rounded-md transition-colors shadow-lg w-full sm:w-auto"
+              >
+                <Navigation className="w-5 h-5" />
+                Открыть в 2ГИС
+              </a>
+            </div>
           </div>
         </div>
       </div>

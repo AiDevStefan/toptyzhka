@@ -25,7 +25,7 @@ const FOOTER_LINKS = [
 
 export function Footer() {
   return (
-    <footer className="bg-white border-t border-border pt-12 lg:pt-16 pb-8">
+    <footer className="bg-bg border-t border-border pt-12 lg:pt-16 pb-8">
       <div className="container-x">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-12 pb-8 lg:pb-12 border-b border-border">
           

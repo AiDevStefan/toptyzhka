@@ -47,7 +47,7 @@ export function Header() {
       <header
         className={cn(
           "fixed top-0 left-0 right-0 z-50 transition-all duration-300 h-20",
-          "bg-[#0F172A]/90 backdrop-blur-xl border-b border-white/10",
+          "bg-[#111827]/95 backdrop-blur-xl border-b border-accent",
           scrolled ? "shadow-lg" : "shadow-none"
         )}
       >
@@ -119,7 +119,7 @@ export function Header() {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "spring", damping: 25, stiffness: 200 }}
-              className="fixed top-0 right-0 bottom-0 w-full max-w-sm bg-[#0F172A] z-[70] shadow-2xl flex flex-col lg:hidden border-l border-white/10"
+              className="fixed top-0 right-0 bottom-0 w-full max-w-sm bg-[#111827] z-[70] shadow-2xl flex flex-col lg:hidden border-l border-accent/40"
             >
               <div className="flex items-center justify-between p-6 border-b border-white/10">
                 <Logo />

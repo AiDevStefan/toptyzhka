@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <main className="py-24 bg-white min-h-screen pt-32">
+    <main className="py-24 bg-bg min-h-screen pt-32">
       <div className="container-x max-w-3xl prose prose-slate">
         <h1 className="text-3xl font-extrabold text-ink mb-8">Политика конфиденциальности</h1>
         <p className="text-ink-light mb-6">Настоящая Политика конфиденциальности действует в отношении всей информации, которую сайт «ТоптыжкА» может получить о Пользователе во время использования сайта.</p>
