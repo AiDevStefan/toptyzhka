@@ -6,8 +6,30 @@ import { ScrollToTop } from "@/components/ui/ScrollToTop";
 import { CookieBanner } from "@/components/ui/CookieBanner";
 
 export const metadata: Metadata = {
-  title: "ТоптыжкА — частный детский сад в Ставрополе",
-  description: "Детский сад «ТоптыжкА»: играйте и учитесь. Комфортная и безопасная среда для ваших детей.",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://toptyzhka.ru"),
+  title: {
+    default: "ТоптыжкА — частный детский сад в Ставрополе",
+    template: "%s — ТоптыжкА",
+  },
+  description:
+    "Детский сад «ТоптыжкА»: играйте и учитесь. Комфортная и безопасная среда для ваших детей от 1,5 до 6 лет.",
+  openGraph: {
+    type: "website",
+    locale: "ru_RU",
+    siteName: "ТоптыжкА",
+    title: "ТоптыжкА — частный детский сад в Ставрополе",
+    description:
+      "Комфортная и безопасная среда для ваших детей от 1,5 до 6 лет. Группы кратковременного и дневного пребывания. Ставрополь, Кубанский проезд, 1Б.",
+    url: "/",
+    images: [
+      {
+        url: "/hero-bg.jpg",
+        width: 1920,
+        height: 1280,
+        alt: "Детский сад «ТоптыжкА»",
+      },
+    ],
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

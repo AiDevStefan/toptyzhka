@@ -1,26 +1,33 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 
 const CLASSES = [
   {
     id: "toddler",
     title: "Ясельная группа",
-    age: "1.5 – 3 года",
+    age: "1,5 – 3 года",
     desc: "Мягкая адаптация, сенсорное развитие и первые навыки общения в игровой форме.",
+    image:
+      "https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?q=80&w=800&auto=format&fit=crop",
   },
   {
     id: "preschool",
-    title: "Средняя группа",
-    age: "3 – 5 лет",
-    desc: "Развитие речи, творческие мастерские, английский язык и подготовка к школе.",
+    title: "Старшая группа",
+    age: "4 – 6 лет",
+    desc: "Развитие речи, творческие мастерские и подготовка к школе.",
+    image:
+      "https://images.unsplash.com/photo-1587654780291-39c9404d746b?q=80&w=800&auto=format&fit=crop",
   },
   {
-    id: "prek",
-    title: "Старшая группа",
-    age: "5 – 6 лет",
-    desc: "Интенсивная подготовка к первому классу, проектная деятельность и эмоциональный интеллект.",
+    id: "weekend",
+    title: "Группа выходного дня",
+    age: "Сб 9:00 – 17:00",
+    desc: "Субботние занятия, прогулки и творчество — по записи, от 3 часов.",
+    image:
+      "https://images.unsplash.com/photo-1471286174890-9c112ffca5b4?q=80&w=800&auto=format&fit=crop",
   },
 ];
 
@@ -39,8 +46,14 @@ export function Classes() {
           {CLASSES.map((item) => (
             <Link key={item.id} href={`/groups#${item.id}`} className="group block h-full">
               <div className="relative rounded-lg overflow-hidden bg-white shadow-soft hover:shadow-card transition-all duration-300 h-full flex flex-col border border-border">
-                <div className="relative h-48 sm:h-60 w-full overflow-hidden shrink-0 bg-bg-alt flex items-center justify-center">
-                  <span className="text-ink-light">Фото {item.title}</span>
+                <div className="relative h-48 sm:h-60 w-full overflow-hidden shrink-0 bg-bg-alt">
+                  <Image
+                    src={item.image}
+                    alt={item.title}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
                   <div className="absolute top-4 left-4 bg-ink/80 backdrop-blur-sm text-white text-xs font-bold px-3 py-1.5 rounded-sm">
                     {item.age}
                   </div>

@@ -6,10 +6,13 @@ import { cn } from "@/lib/utils";
 
 interface LogoProps {
   className?: string;
+  variant?: "light" | "dark"; // Добавили вариант
 }
 
 export const Logo = forwardRef<HTMLAnchorElement, LogoProps>(
-  ({ className }, ref) => {
+  ({ className, variant = "light" }, ref) => { // По умолчанию светлый (для шапки)
+    const isDark = variant === "dark"; // Темный вариант (для футера)
+
     return (
       <Link
         ref={ref}
@@ -36,8 +39,8 @@ export const Logo = forwardRef<HTMLAnchorElement, LogoProps>(
         </div>
 
         <div className="font-extrabold text-xl tracking-tight flex items-center">
-          <span className="text-white">ТОП</span>
-          <span className="text-white/70">ТЫЖКА</span>
+          <span className={isDark ? "text-ink" : "text-white"}>ТОП</span>
+          <span className={isDark ? "text-ink/70" : "text-white/70"}>ТЫЖКА</span>
         </div>
       </Link>
     );

@@ -1,7 +1,14 @@
 import Link from "next/link";
 import Image from "next/image";
+import type { Metadata } from "next";
 import { mockNews } from "@/data/mock-db";
 import { CalendarDays } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "Новости и мероприятия",
+  description:
+    "Новости и события детского сада «ТоптыжкА» в Ставрополе: праздники, занятия и жизнь групп.",
+};
 
 export default function NewsPage() {
   return (
@@ -24,6 +31,7 @@ export default function NewsPage() {
                     alt={news.title} 
                     fill
                     unoptimized
+                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                 </div>

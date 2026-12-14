@@ -1,6 +1,12 @@
 import { siteConfig } from "@/data/site-config";
 import { MapPin, Phone, Clock, Mail, Navigation } from "lucide-react";
 
+export const metadata = {
+  title: "Контакты",
+  description:
+    "Контакты детского сада «ТоптыжкА» в Ставрополе: адрес — Кубанский проезд, 1Б, телефон, режим работы и карта проезда.",
+};
+
 export default function ContactsPage() {
   return (
     <main className="py-16 lg:py-24 bg-bg-alt min-h-screen pt-24 lg:pt-32">
@@ -69,23 +75,26 @@ export default function ContactsPage() {
             </div>
           </div>
 
-          {/* Правая колонка: Карта 2ГИС */}
+          {/* Правая колонка: Карта */}
           <div className="lg:col-span-3 h-[400px] lg:h-[500px] rounded-lg overflow-hidden shadow-card border border-border bg-white relative">
-            {/* 
-              ВАЖНО: Это виджет 2ГИС. 
-              Если адрес не подсвечивается автоматически, 
-              зайди на 2gis.ru, найди свой садик, нажми "Поделиться" -> "Встроить на сайт" 
-              и замени src на свой уникальный код.
-            */}
             <iframe
-              src="https://2gis.ru/stavropol/search/Кубанский%20проезд%201Б?m=41.944209%2C45.033783%2F17"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=41.9382%2C45.0308%2C41.9502%2C45.0368&layer=mapnik&marker=45.033783%2C41.944209"
               width="100%"
               height="100%"
-              frameBorder="0"
+              loading="lazy"
               allowFullScreen={true}
-              title="Карта 2ГИС - ТоптыжкА"
-              className="absolute inset-0"
+              title="Карта — ТоптыжкА, Кубанский проезд, 1Б"
+              className="absolute inset-0 border-0"
             ></iframe>
+            <a
+              href="https://2gis.ru/stavropol/search/Кубанский%20проезд%201Б"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="absolute top-3 right-3 inline-flex items-center gap-2 bg-white text-ink text-xs font-bold px-3 py-2 rounded-md shadow-card border border-border hover:bg-bg-alt transition-colors"
+            >
+              <Navigation className="w-3.5 h-3.5 text-accent" />
+              Открыть в 2ГИС
+            </a>
           </div>
         </div>
       </div>

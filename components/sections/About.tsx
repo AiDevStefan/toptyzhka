@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Image as ImageIcon } from "lucide-react";
+import Image from "next/image";
 
 export function About() {
   return (
@@ -43,14 +43,16 @@ export function About() {
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="relative h-[250px] sm:h-[350px] md:h-[450px] w-full rounded-lg overflow-hidden shadow-card border border-border bg-ink flex items-center justify-center"
+          className="relative h-[250px] sm:h-[350px] md:h-[450px] w-full rounded-lg overflow-hidden shadow-card border border-border bg-ink"
         >
-          <div className="absolute inset-0 bg-gradient-to-tr from-ink via-ink/80 to-slate-700" />
-          <div className="relative z-10 flex flex-col items-center text-white/50 px-4 text-center">
-            <ImageIcon className="w-12 h-12 md:w-16 md:h-16 mb-3 md:mb-4 opacity-50" />
-            <p className="text-base md:text-lg font-bold">Фото детского сада</p>
-            <p className="text-xs md:text-sm mt-2 max-w-md">Сюда нужно добавить реальное фото. Положите файл в папку `public` и обновите код.</p>
-          </div>
+          <Image
+            src="/about-photo.jpg"
+            alt="Дети в детском саду ТоптыжкА"
+            fill
+            sizes="(max-width: 1200px) 100vw, 1200px"
+            className="object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent opacity-60" />
         </motion.div>
       </div>
     </section>

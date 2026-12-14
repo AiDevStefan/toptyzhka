@@ -6,16 +6,33 @@ import { Lock } from "lucide-react";
 
 export default function AdminLoginPage() {
   const [password, setPassword] = useState("");
-  const [error, setError] = useState(false);
+  const [error, setError] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
 
-  const handleLogin = (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (password === "admin123") {
-      localStorage.setItem("admin_token", "true");
+    setIsLoading(true);
+    setError("");
+
+    try {
+      const res = await fetch("/api/admin/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password }),
+      });
+
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        throw new Error(data.error || "Неверный пароль");
+      }
+
       router.push("/admin/dashboard");
-    } else {
-      setError(true);
+      router.refresh();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Не удалось войти");
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -35,20 +52,22 @@ export default function AdminLoginPage() {
             <input
               type="password"
               value={password}
-              onChange={(e) => { setPassword(e.target.value); setError(false); }}
+              onChange={(e) => { setPassword(e.target.value); setError(""); }}
               placeholder="Пароль"
+              autoComplete="current-password"
+              required
               className="w-full px-4 py-3 rounded-md bg-bg-alt border border-border focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-all text-sm"
             />
-            {error && <p className="text-red-500 text-sm mt-1 font-bold">Неверный пароль</p>}
+            {error && <p className="text-red-500 text-sm mt-1 font-bold">{error}</p>}
           </div>
           <button
             type="submit"
-            className="w-full bg-ink hover:bg-ink/90 text-white font-bold py-3 rounded-md transition-colors"
+            disabled={isLoading}
+            className="w-full bg-ink hover:bg-ink/90 text-white font-bold py-3 rounded-md transition-colors disabled:opacity-70"
           >
-            Войти
+            {isLoading ? "Проверка..." : "Войти"}
           </button>
         </form>
-        <p className="text-xs text-center text-ink-light mt-4">Пароль для теста: admin123</p>
       </div>
     </main>
   );

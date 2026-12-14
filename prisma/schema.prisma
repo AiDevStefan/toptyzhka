@@ -3,23 +3,14 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
-  url      = env("DATABASE_URL")
+  provider = "sqlite"
+  url      = "file:./dev.db"
 }
 
-model News {
+model Application {
   id        String   @id @default(cuid())
-  title     String
-  excerpt   String
-  image     String
-  date      String
-  createdAt DateTime @default(now())
-}
-
-model Schedule {
-  id        String   @id @default(cuid())
-  day       String
-  time      String
-  event     String
+  name      String
+  phone     String
+  age       String
   createdAt DateTime @default(now())
 }

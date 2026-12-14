@@ -1,3 +1,11 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Политика конфиденциальности",
+  description:
+    "Политика конфиденциальности сайта детского сада «ТоптыжкА»: какие данные мы собираем и как их используем.",
+};
+
 export default function PrivacyPage() {
   return (
     <main className="py-24 bg-white min-h-screen pt-32">

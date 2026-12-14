@@ -3,9 +3,10 @@
 import Link from "next/link";
 import { useState, useEffect } from "react";
 import { Logo } from "@/components/ui/Logo";
+import { siteConfig } from "@/data/site-config";
 import { cn } from "@/lib/utils";
 import { usePathname } from "next/navigation";
-import { Phone, User, Menu, X } from "lucide-react";
+import { Phone, Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const NAV_LINKS = [
@@ -77,20 +78,12 @@ export function Header() {
 
           <div className="hidden md:flex items-center gap-4">
             <a
-              href="tel:+70000000000"
+              href={`tel:${siteConfig.phone.replace(/[^0-9+]/g, "")}`}
               className="flex items-center gap-2 text-sm font-bold text-white/80 hover:text-accent transition-colors"
             >
               <Phone className="w-4 h-4" />
-              +7 (000) 000-00-00
+              {siteConfig.phone}
             </a>
-            
-            <Link
-              href="/admin"
-              className="flex items-center gap-2 text-sm font-bold text-white border border-white/20 hover:border-white px-4 py-2 rounded-md transition-colors bg-white/5"
-            >
-              <User className="w-4 h-4" />
-              Войти
-            </Link>
 
             <Link
               href="/enrollment"
@@ -158,20 +151,12 @@ export function Header() {
 
               <div className="p-6 border-t border-white/10 space-y-4">
                 <a
-                  href="tel:+70000000000"
+                  href={`tel:${siteConfig.phone.replace(/[^0-9+]/g, "")}`}
                   className="flex items-center gap-3 text-white/80 hover:text-accent transition-colors font-bold"
                 >
                   <Phone className="w-5 h-5" />
-                  +7 (000) 000-00-00
+                  {siteConfig.phone}
                 </a>
-                
-                <Link
-                  href="/admin"
-                  className="flex items-center justify-center gap-2 w-full text-white border border-white/20 hover:border-white px-4 py-3 rounded-md transition-colors bg-white/5 font-bold"
-                >
-                  <User className="w-5 h-5" />
-                  Войти
-                </Link>
 
                 <Link
                   href="/enrollment"

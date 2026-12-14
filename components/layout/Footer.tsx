@@ -30,7 +30,8 @@ export function Footer() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-12 pb-8 lg:pb-12 border-b border-border">
           
           <div className="lg:col-span-4">
-            <Logo />
+            {/* Передаем variant="dark", чтобы логотип был виден на белом фоне */}
+            <Logo variant="dark" />
             <p className="text-ink-light mt-4 lg:mt-6 text-sm leading-relaxed max-w-xs">
               Частный детский сад с домашней и безопасной средой. Мы создаем условия для гармоничного развития каждого ребенка.
             </p>
@@ -88,8 +89,8 @@ export function Footer() {
             <Link href="/privacy" className="hover:text-ink transition-colors">
               Конфиденциальность
             </Link>
-            <Link href="/admin" className="hover:text-ink transition-colors">
-              Админ-панель
+            <Link href="/terms" className="hover:text-ink transition-colors">
+              Соглашение
             </Link>
           </div>
         </div>

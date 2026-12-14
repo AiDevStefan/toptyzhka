@@ -56,3 +56,45 @@ h1, h2, h3, h4, h5, h6 {
   20% { left: 100%; }
   100% { left: 100%; }
 }
+
+/* ============ АНИМАЦИИ ДЛЯ БЕГУЩЕЙ СТРОКИ (GALLERY) ============ */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation-name: marquee;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+/* ============ АНИМАЦИЯ ПОЯВЛЕНИЯ (REVEAL) ============ */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============ ТЕКСТОВЫЙ ГРАДИЕНТ (GALLERY) ============ */
+.text-gradient {
+  background: linear-gradient(to right, #FFC107, #F472B6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ============ 3D ЭФФЕКТ (DAY IN GARDEN) ============ */
+.hover-3d {
+  transition: transform 0.3s ease;
+}
+.hover-3d:hover {
+  transform: translateY(-5px);
+}

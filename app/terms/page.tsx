@@ -1,3 +1,11 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Пользовательское соглашение",
+  description:
+    "Пользовательское соглашение сайта детского сада «ТоптыжкА».",
+};
+
 export default function TermsPage() {
   return (
     <main className="py-24 bg-white min-h-screen pt-32">

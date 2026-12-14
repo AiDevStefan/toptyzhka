@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { mockNews } from "@/data/mock-db";
 import { CalendarDays, ArrowLeft } from "lucide-react";
@@ -12,9 +13,29 @@ export function generateStaticParams() {
   return mockNews.map((news) => ({ id: news.id }));
 }
 
+export async function generateMetadata({ params }: NewsPageProps): Promise<Metadata> {
+  const news = mockNews.find((n) => n.id === params.id);
+
+  if (!news) {
+    return { title: "Новость не найдена" };
+  }
+
+  return {
+    title: news.title,
+    description: news.excerpt,
+    openGraph: {
+      title: news.title,
+      description: news.excerpt,
+      type: "article",
+      images: [{ url: news.image }],
+    },
+  };
+}
+
 export default function NewsItemPage({ params }: NewsPageProps) {
   const news = mockNews.find((n) => n.id === params.id);
 
+  // Если новость не найдена, показываем 404
   if (!news) {
     notFound();
   }
@@ -45,7 +66,9 @@ export default function NewsItemPage({ params }: NewsPageProps) {
             alt={news.title}
             fill
             unoptimized
+            sizes="(max-width: 768px) 100vw, 768px"
             className="object-cover"
+            priority
           />
         </div>
 
